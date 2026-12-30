@@ -4,7 +4,9 @@
 documentdb_enabled: false
 
 # Match a FerretDB DocumentDB release asset for this PG + Ubuntu version
+# renovate: datasource=github-tags depName=FerretDB/documentdb versioning=regex:^v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-ferretdb-
 documentdb_version: "0.107.0"
+# renovate: datasource=github-releases depName=FerretDB/FerretDB
 documentdb_ferretdb_version: "2.7.0"
 documentdb_deb_arch: "{{ 'amd64' if ansible_architecture == 'x86_64' else 'arm64' }}"
 documentdb_deb_name: >-

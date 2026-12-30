@@ -7,7 +7,7 @@ Already expected on this workstation:
 - [uv](https://docs.astral.sh/uv/) (`uv --version`)
 - KVM + libvirt (`virsh`, user in `libvirt` / `kvm` groups)
 - Vagrant ≥ 2.4 with `vagrant-libvirt` plugin
-- Box `bento/ubuntu-24.04` (cached or downloaded on first run)
+- Box `bento/ubuntu-24.04` version `202508.03.0` (cached or downloaded on first run)
 - ~6 GB free RAM for two 2 GB guests
 
 ## Bootstrap
@@ -21,7 +21,7 @@ This uses **uv** to:
 
 1. Install Python 3.12 (from `.python-version`) if needed
 2. Create `.venv` and install locked deps from `pyproject.toml` / `uv.lock`
-3. Install Ansible Galaxy collections into `./collections`
+3. Install Git-pinned Ansible collections into `./collections`
 
 Prefer Makefile targets (`make test`). They export `ANSIBLE_LIBRARY` for molecule-vagrant. Equivalent manual flow:
 
@@ -36,7 +36,7 @@ uv run molecule test -s default
 
 | Command | What it does |
 | --- | --- |
-| `make bootstrap-dev` | `uv python install` + `uv sync` + Galaxy collections |
+| `make bootstrap-dev` | `uv python install` + `uv sync` + Git-pinned collections |
 | `make sync` | Refresh the uv environment / lock |
 | `make test` | `uv run molecule test -s default` |
 | `make converge` | Create (if needed) + apply `site.yml` |

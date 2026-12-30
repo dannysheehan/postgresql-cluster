@@ -1,8 +1,22 @@
 ---
+# Install with:
+#   ansible-galaxy collection install --no-deps -r requirements.yml -p collections
+# Collections come from upstream Git only, pinned to the commit of the release tag.
+# Transitive dependencies are listed explicitly so Galaxy is never contacted.
 collections:
-  - name: community.postgresql
-    version: ">=3.9.0"
-  - name: community.general
-    version: ">=8.0.0"
-  - name: ansible.posix
-    version: ">=1.5.0"
+  # collection: community.postgresql
+  - name: https://github.com/ansible-collections/community.postgresql.git
+    type: git
+    version: "1bf77b53fbb7384b160a10e9f53ba6eebcbaec06" # tag=5.1.4
+  # collection: community.general
+  - name: https://github.com/ansible-collections/community.general.git
+    type: git
+    version: "cc761228a823927e5e9e85a6d8b0683aa0269ddd" # tag=14.1.0
+  # collection: ansible.posix
+  - name: https://github.com/ansible-collections/ansible.posix.git
+    type: git
+    version: "e98d9a0756458be1ac710988498000973889075c" # tag=2.2.2
+  # collection: community.library_inventory_filtering_v1
+  - name: https://github.com/ansible-collections/community.library_inventory_filtering.git
+    type: git
+    version: "5f70dd8678885157cb186e8b64382a30cab3e12f" # tag=1.1.5

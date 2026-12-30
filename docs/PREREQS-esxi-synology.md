@@ -61,7 +61,7 @@ Or with uv directly:
 
 ```bash
 uv sync
-uv run ansible-galaxy collection install -r requirements.yml -p collections
+uv run ansible-galaxy collection install --no-deps -r requirements.yml -p collections
 uv run ansible-playbook -i inventory/hosts.yml playbooks/site.yml --ask-vault-pass
 ```
 

@@ -3,6 +3,7 @@ dependency:
   name: galaxy
   options:
     requirements-file: ../../requirements.yml
+    no-deps: true
 
 driver:
   name: vagrant
@@ -12,6 +13,7 @@ driver:
 platforms:
   - name: pg-node-1
     box: bento/ubuntu-24.04
+    box_version: "202508.03.0"
     memory: 2048
     cpus: 2
     interfaces:
@@ -27,6 +29,7 @@ platforms:
 
   - name: pg-node-2
     box: bento/ubuntu-24.04
+    box_version: "202508.03.0"
     memory: 2048
     cpus: 2
     interfaces:

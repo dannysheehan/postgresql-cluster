@@ -25,7 +25,7 @@ sync:
 	@echo "Ansible: $$($(UV) run ansible --version | head -1)"
 
 collections:
-	$(UV) run ansible-galaxy collection install -r requirements.yml -p collections
+	$(UV) run ansible-galaxy collection install --no-deps -r requirements.yml -p collections
 
 bootstrap-host:
 	$(UV) run ansible-playbook -i inventory/bootstrap.yml playbooks/bootstrap_host.yml -K \
@@ -33,8 +33,9 @@ bootstrap-host:
 
 lint:
 	# Rule config and known-warning list live in .ansible-lint
-	$(UV) run yamllint playbooks roles molecule inventory group_vars vars
+	$(UV) run yamllint playbooks roles molecule inventory group_vars vars requirements.yml
 	$(UV) run ansible-lint --project-dir $(CURDIR) playbooks roles molecule
+	python3 scripts/supply-chain-guard.py
 
 test:
 	$(UV) run molecule test -s default
