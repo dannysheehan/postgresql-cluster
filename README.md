@@ -91,3 +91,9 @@ before a PR.
 ## License
 
 [MIT](LICENSE)
+
+## AI-assisted maintenance
+
+The maintainer uses AI tools to help maintain this project, including its
+documentation. The maintainer decides which changes to merge and remains
+responsible for the project.
