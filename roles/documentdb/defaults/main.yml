@@ -14,7 +14,7 @@ documentdb_deb_name: >-
 documentdb_deb_url: >-
   https://github.com/FerretDB/documentdb/releases/download/v{{ documentdb_version }}-ferretdb-{{ documentdb_ferretdb_version }}/{{ documentdb_deb_name }}
 documentdb_deb_dest: "/var/cache/{{ documentdb_deb_name }}"
-# Set in inventory for the pinned release (artifact lists the expected digest)
+# Required for installation. Pin the exact release asset digest in inventory.
 documentdb_deb_checksum: ""
 
 documentdb_apt_dependencies:
