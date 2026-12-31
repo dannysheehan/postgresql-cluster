@@ -19,12 +19,17 @@
 - name: Download PGDG signing key
   ansible.builtin.get_url:
     url: https://www.postgresql.org/media/keys/ACCC4CF8.asc
+    # Verify the single primary fingerprint before reviewing a key refresh.
+    # https://www.postgresql.org/about/news/pgdg-apt-repository-for-debianubuntu-1432/
+    checksum: "sha256:0144068502a1eddd2a0280ede10ef607d1ec592ce819940991203941564e8e76"
+    use_netrc: false
+    validate_certs: true
     dest: /etc/apt/keyrings/pgdg.asc
     mode: "0644"
 
 - name: Add PGDG apt repository
   ansible.builtin.apt_repository:
-    repo: "deb [signed-by=/etc/apt/keyrings/pgdg.asc] http://apt.postgresql.org/pub/repos/apt {{ ansible_distribution_release }}-pgdg main"
+    repo: "deb [signed-by=/etc/apt/keyrings/pgdg.asc] https://apt.postgresql.org/pub/repos/apt {{ ansible_distribution_release }}-pgdg main"
     filename: pgdg
     state: present
     update_cache: true

@@ -31,7 +31,10 @@ uv run ansible-playbook -i inventory/hosts.yml playbooks/site.yml --tags postgre
 # or re-run the postgresql role / template deploy + reload
 ```
 
-Pinned package (checksum enforced when `documentdb_deb_checksum` is set):
+Set `documentdb_deb_checksum` to the SHA-256 digest published for the exact
+release, OS, PostgreSQL version and architecture. The role stops before
+installing dependencies if the pin is missing or malformed. The following
+pin applies to the Ubuntu 24.04 amd64 package only.
 
 `ubuntu24.04-postgresql-16-documentdb_0.107.0.ferretdb.2.7.0_amd64.deb`  
 `sha256:c13cdcdbc18998db7ddec92d01f56b1e09fe45ce015ec51ff2e08a0f5267f723`

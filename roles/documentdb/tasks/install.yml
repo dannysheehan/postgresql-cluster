@@ -1,4 +1,10 @@
 ---
+- name: Require the reviewed DocumentDB package SHA-256 before installation
+  ansible.builtin.assert:
+    that:
+      - "documentdb_deb_checksum | default('') is match('^sha256:[a-f0-9]{64}$')"
+    fail_msg: Set documentdb_deb_checksum for the exact release, OS and architecture.
+
 - name: Install DocumentDB apt dependencies
   ansible.builtin.apt:
     name: "{{ documentdb_apt_dependencies }}"
@@ -11,7 +17,9 @@
     url: "{{ documentdb_deb_url }}"
     dest: "{{ documentdb_deb_dest }}"
     mode: "0644"
-    checksum: "{{ documentdb_deb_checksum | default(omit, true) }}"
+    checksum: "{{ documentdb_deb_checksum }}"
+    use_netrc: false
+    validate_certs: true
 
 - name: Install DocumentDB extension package
   ansible.builtin.apt:
