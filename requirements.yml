@@ -7,7 +7,7 @@ collections:
   # collection: community.postgresql
   - name: https://github.com/ansible-collections/community.postgresql.git
     type: git
-    version: "1bf77b53fbb7384b160a10e9f53ba6eebcbaec06" # tag=5.1.4
+    version: "b71ac53bb95a8d04686c103b02be80b358e6fd9b" # tag=5.1.5
   # collection: community.general
   - name: https://github.com/ansible-collections/community.general.git
     type: git
