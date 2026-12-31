@@ -11,7 +11,7 @@
     - name: Check replication status
       community.postgresql.postgresql_query:
         login_unix_socket: /var/run/postgresql
-        port: "{{ postgresql_port }}"
+        login_port: "{{ postgresql_port }}"
         query: >
           SELECT client_addr, state, sync_state,
                  pg_wal_lsn_diff(pg_current_wal_lsn(), replay_lsn) AS lag_bytes

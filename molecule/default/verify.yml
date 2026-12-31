@@ -7,7 +7,7 @@
     - name: Primary must not be in recovery
       community.postgresql.postgresql_query:
         login_unix_socket: /var/run/postgresql
-        port: "{{ postgresql_port }}"
+        login_port: "{{ postgresql_port }}"
         query: SELECT pg_is_in_recovery() AS in_recovery
       become_user: postgres
       register: primary_recovery
@@ -20,7 +20,7 @@
     - name: Check streaming replicas
       community.postgresql.postgresql_query:
         login_unix_socket: /var/run/postgresql
-        port: "{{ postgresql_port }}"
+        login_port: "{{ postgresql_port }}"
         query: SELECT COUNT(*) AS replicas FROM pg_stat_replication
       become_user: postgres
       register: replicas
@@ -36,7 +36,7 @@
         login_host: "{{ cluster_vip }}"
         login_user: postgres
         login_password: "{{ vault_postgresql_superuser_password }}"
-        port: "{{ postgresql_port }}"
+        login_port: "{{ postgresql_port }}"
         query: |
           CREATE TABLE IF NOT EXISTS molecule_canary (id int PRIMARY KEY, note text);
           INSERT INTO molecule_canary (id, note) VALUES (1, 'ok')
@@ -75,7 +75,7 @@
     - name: Standby must be in recovery
       community.postgresql.postgresql_query:
         login_unix_socket: /var/run/postgresql
-        port: "{{ postgresql_port }}"
+        login_port: "{{ postgresql_port }}"
         query: SELECT pg_is_in_recovery() AS in_recovery
       become_user: postgres
       register: standby_recovery
@@ -88,7 +88,7 @@
     - name: Read canary from standby
       community.postgresql.postgresql_query:
         login_unix_socket: /var/run/postgresql
-        port: "{{ postgresql_port }}"
+        login_port: "{{ postgresql_port }}"
         query: SELECT note FROM molecule_canary WHERE id = 1
       become_user: postgres
       register: canary

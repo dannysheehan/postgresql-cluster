@@ -5,6 +5,9 @@
 
 Vagrant.configure("2") do |config|
   config.vm.box = "bento/ubuntu-24.04"
+  # Latest libvirt-capable Bento release. 202510.26.0 has no libvirt provider.
+  # Renovate cannot track Vagrant boxes; bump this by hand.
+  config.vm.box_version = "202508.03.0"
 
   {
     "pg-node-1" => "192.168.56.11",

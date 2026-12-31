@@ -76,7 +76,7 @@
 - name: Verify standby is in recovery
   community.postgresql.postgresql_query:
     login_unix_socket: /var/run/postgresql
-    port: "{{ postgresql_port }}"
+    login_port: "{{ postgresql_port }}"
     query: SELECT pg_is_in_recovery() AS in_recovery
   become: true
   become_user: postgres

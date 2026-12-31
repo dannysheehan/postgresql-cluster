@@ -40,6 +40,15 @@ your real vault password. Those values must never be used on a real node.
 Every task handling a password sets `no_log: true`. If you add one that does
 not, that is a bug worth reporting.
 
+## Supply chain
+
+Ansible collections install only from their upstream Git repositories, pinned to
+full commit SHAs of the release tags in `requirements.yml`. Do not install
+collections from Galaxy. Use `--no-deps` and keep every transitive collection
+listed in that file. GitHub Actions are pinned to commit SHAs. Dependency
+updates are handled by Renovate; Dependabot security alerts should stay enabled
+as a repository setting.
+
 ## Hardening checklist for real deployments
 
 - [ ] `group_vars/all/vault.yml` encrypted, password not stored beside the repo

@@ -7,7 +7,7 @@
     - name: Check recovery state on promoted node
       community.postgresql.postgresql_query:
         login_unix_socket: /var/run/postgresql
-        port: "{{ postgresql_port }}"
+        login_port: "{{ postgresql_port }}"
         query: SELECT pg_is_in_recovery() AS in_recovery
       become_user: postgres
       register: promoted
@@ -22,7 +22,7 @@
         login_host: "{{ cluster_vip }}"
         login_user: postgres
         login_password: "{{ vault_postgresql_superuser_password }}"
-        port: "{{ postgresql_port }}"
+        login_port: "{{ postgresql_port }}"
         query: |
           CREATE TABLE IF NOT EXISTS molecule_failover (id int PRIMARY KEY, note text);
           INSERT INTO molecule_failover (id, note) VALUES (1, 'failover-ok')

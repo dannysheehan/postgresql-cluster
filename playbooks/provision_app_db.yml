@@ -100,7 +100,7 @@
         login_port: "{{ app_db_login_port }}"
         login_user: "{{ app_db_login_user }}"
         login_password: "{{ app_db_login_password }}"
-        db: "{{ app_db_name }}"
+        login_db: "{{ app_db_name }}"
         privs: ALL
         type: database
         role: "{{ app_db_user }}"
@@ -113,7 +113,7 @@
         login_port: "{{ app_db_login_port }}"
         login_user: "{{ app_db_login_user }}"
         login_password: "{{ app_db_login_password }}"
-        db: "{{ app_db_name }}"
+        login_db: "{{ app_db_name }}"
         name: "{{ item }}"
         state: present
       loop: "{{ app_db_extensions }}"
