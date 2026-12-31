@@ -33,7 +33,7 @@ failover, use Patroni or repmgr with a proper quorum.
 Requires [uv](https://docs.astral.sh/uv/) (`curl -LsSf https://astral.sh/uv/install.sh | sh`).
 
 ```bash
-make bootstrap-dev     # uv installs Python 3.14, syncs deps, Git-pinned collections
+make bootstrap-dev     # uv installs Python 3.15, syncs deps, Git-pinned collections
 make test              # full create → converge → verify → destroy
 make test-failover     # promote drill
 ```
