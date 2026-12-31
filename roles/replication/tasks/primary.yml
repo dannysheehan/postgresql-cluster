@@ -32,9 +32,9 @@
     name: "{{ postgresql_replication_user }}"
     password: "{{ vault_postgresql_replication_password }}"
     role_attr_flags: LOGIN,REPLICATION
-    db: postgres
+    login_db: postgres
     login_unix_socket: /var/run/postgresql
-    port: "{{ postgresql_port }}"
+    login_port: "{{ postgresql_port }}"
   become: true
   become_user: postgres
   no_log: true

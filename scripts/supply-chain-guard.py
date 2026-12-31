@@ -8,6 +8,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from workflow_pins import check_workflow
+
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = ["requirements.yml"]
 errors = []
@@ -317,6 +319,11 @@ for f, text in texts.items():
                 1,
                 "Molecule Galaxy dependency installs must set no-deps: true",
             )
+
+for workflow_path, workflow_text in texts.items():
+    if workflow_path.startswith(".github/workflows/") and workflow_path.endswith((".yml", ".yaml")):
+        for problem in check_workflow(workflow_text):
+            fail(workflow_path, 1, problem)
 
 if errors:
     print("\n".join(errors), file=sys.stderr)

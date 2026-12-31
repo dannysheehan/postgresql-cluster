@@ -7,7 +7,7 @@
     login_port: "{{ postgresql_port }}"
     login_user: postgres
     login_password: "{{ vault_postgresql_superuser_password }}"
-    db: "{{ item }}"
+    login_db: "{{ item }}"
     query: "CREATE EXTENSION IF NOT EXISTS documentdb CASCADE;"
   loop: "{{ documentdb_extension_databases }}"
   no_log: true
@@ -19,7 +19,7 @@
     login_port: "{{ postgresql_port }}"
     login_user: postgres
     login_password: "{{ vault_postgresql_superuser_password }}"
-    db: "{{ item }}"
+    login_db: "{{ item }}"
     privs: CONNECT,CREATE,TEMPORARY
     type: database
     role: "{{ documentdb_app_user }}"
@@ -37,7 +37,7 @@
     login_port: "{{ postgresql_port }}"
     login_user: postgres
     login_password: "{{ vault_postgresql_superuser_password }}"
-    db: "{{ item.0 }}"
+    login_db: "{{ item.0 }}"
     query: "{{ item.1 }}"
   loop: "{{ documentdb_extension_databases | product(documentdb_app_grants) | list }}"
   vars:
@@ -75,7 +75,7 @@
         login_port: "{{ postgresql_port }}"
         login_user: "{{ documentdb_app_user }}"
         login_password: "{{ documentdb_app_password }}"
-        db: postgres
+        login_db: postgres
         query: "SET documentdb.maxUserLimit TO 100"
       no_log: true
       changed_when: false
@@ -86,7 +86,7 @@
         login_port: "{{ postgresql_port }}"
         login_user: "{{ documentdb_app_user }}"
         login_password: "{{ documentdb_app_password }}"
-        db: postgres
+        login_db: postgres
         query: >-
           SELECT documentdb_api.insert_one(
             '{{ documentdb_probe_database }}',
@@ -101,7 +101,7 @@
         login_port: "{{ postgresql_port }}"
         login_user: "{{ documentdb_app_user }}"
         login_password: "{{ documentdb_app_password }}"
-        db: postgres
+        login_db: postgres
         query: >-
           SELECT documentdb_api.drop_collection(
             '{{ documentdb_probe_database }}',
@@ -115,7 +115,7 @@
         login_port: "{{ postgresql_port }}"
         login_user: postgres
         login_password: "{{ vault_postgresql_superuser_password }}"
-        db: postgres
+        login_db: postgres
         query: >-
           SELECT pg_has_role('{{ documentdb_app_user }}',
                              '{{ documentdb_admin_role }}',
@@ -137,7 +137,7 @@
     login_port: "{{ postgresql_port }}"
     login_user: postgres
     login_password: "{{ vault_postgresql_superuser_password }}"
-    db: postgres
+    login_db: postgres
     query: "SHOW shared_preload_libraries;"
   register: documentdb_preload
   no_log: true

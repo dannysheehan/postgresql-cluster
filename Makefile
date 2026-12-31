@@ -35,7 +35,7 @@ lint:
 	# Rule config and known-warning list live in .ansible-lint
 	$(UV) run yamllint playbooks roles molecule inventory group_vars vars requirements.yml
 	$(UV) run ansible-lint --project-dir $(CURDIR) playbooks roles molecule
-	python3 scripts/supply-chain-guard.py
+	$(UV) run python scripts/supply-chain-guard.py
 
 test:
 	$(UV) run molecule test -s default
