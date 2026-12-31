@@ -19,8 +19,8 @@ export ANSIBLE_LIBRARY := $(SITE_PACKAGES)/molecule_vagrant/modules
 bootstrap-dev: sync collections
 
 sync:
-	$(UV) python install 3.14
-	$(UV) sync --locked --python 3.14
+	$(UV) python install 3.15
+	$(UV) sync --locked
 	@echo "Python: $$($(UV) run python -V)"
 	@echo "Ansible: $$($(UV) run ansible --version | head -1)"
 
