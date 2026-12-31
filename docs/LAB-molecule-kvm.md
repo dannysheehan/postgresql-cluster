@@ -19,7 +19,7 @@ make bootstrap-dev
 
 This uses **uv** to:
 
-1. Install Python 3.12 (from `.python-version`) if needed
+1. Install Python 3.14 (from `.python-version`) if needed
 2. Create `.venv` and install locked deps from `pyproject.toml` / `uv.lock`
 3. Install Git-pinned Ansible collections into `./collections`
 

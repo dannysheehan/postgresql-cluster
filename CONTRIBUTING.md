@@ -3,7 +3,7 @@
 ## Setup
 
 ```bash
-make bootstrap-dev     # uv installs Python 3.12, syncs deps, Git-pinned collections
+make bootstrap-dev     # uv installs Python 3.14, syncs deps, Git-pinned collections
 ```
 
 ## Before opening a PR
